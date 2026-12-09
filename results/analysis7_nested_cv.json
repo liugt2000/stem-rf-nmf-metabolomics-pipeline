@@ -1,0 +1,91 @@
+{
+  "nested_cv_accuracy": 0.4523809523809524,
+  "nested_cv_accuracy_std": 0.08656507442800845,
+  "fold_accuracies": [
+    0.5294117647058824,
+    0.29411764705882354,
+    0.47058823529411764,
+    0.5294117647058824,
+    0.4375
+  ],
+  "macro_f1": 0.40494691027095775,
+  "confusion_matrix": [
+    [
+      2,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      4,
+      8,
+      10
+    ],
+    [
+      0,
+      3,
+      13,
+      7
+    ],
+    [
+      0,
+      5,
+      5,
+      19
+    ]
+  ],
+  "sensitivities": {
+    "CG": 0.2,
+    "SCD": 0.18181818181818182,
+    "MCI": 0.5652173913043478,
+    "AD": 0.6551724137931034
+  },
+  "best_params_per_fold": [
+    {
+      "feature_selection__k": "300",
+      "rf__max_depth": "None",
+      "rf__n_estimators": "500"
+    },
+    {
+      "feature_selection__k": "500",
+      "rf__max_depth": "None",
+      "rf__n_estimators": "500"
+    },
+    {
+      "feature_selection__k": "500",
+      "rf__max_depth": "None",
+      "rf__n_estimators": "500"
+    },
+    {
+      "feature_selection__k": "100",
+      "rf__max_depth": "None",
+      "rf__n_estimators": "500"
+    },
+    {
+      "feature_selection__k": "300",
+      "rf__max_depth": "None",
+      "rf__n_estimators": "500"
+    }
+  ],
+  "param_counts": {
+    "feature_selection__k": {
+      "300": 2,
+      "500": 2,
+      "100": 1
+    },
+    "rf__max_depth": {
+      "None": 5
+    },
+    "rf__n_estimators": {
+      "500": 5
+    }
+  },
+  "comparison_with_regular_cv": {
+    "regular_cv_accuracy": 0.4744,
+    "nested_cv_accuracy": 0.4523809523809524,
+    "difference_pp": -2.2019047619047605
+  },
+  "outer_cv": "5-fold stratified",
+  "inner_cv": "3-fold stratified with grid search"
+}

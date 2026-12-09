@@ -2,6 +2,7 @@
 分析9：代谢物-临床指标关联分析
 Top-50代谢物与MMSE、HAMD、HAMA、病程、年龄的Spearman相关
 """
+import os
 import sys
 import json
 import numpy as np
@@ -9,10 +10,12 @@ import pandas as pd
 from scipy.stats import spearmanr, pearsonr
 from sklearn.ensemble import RandomForestClassifier
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get('METABO_OUT_DIR',
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         '..', 'results'))
 RANDOM_STATE = 42
 
 print("=" * 70)
@@ -176,20 +179,31 @@ print("\n" + "=" * 70)
 print("保存结果")
 print("=" * 70)
 
+# merge the FDR columns back into the per-metabolite records so the JSON archive
+# carries the same numbers as the CSV
+for _i, _rec in enumerate(correlation_results):
+    for _v in clinical_vars:
+        _col = f'{_v}_fdr'
+        if _col in corr_df.columns:
+            _val = corr_df.iloc[_i][_col]
+            _rec[_col] = float(_val) if pd.notna(_val) else None
+
 output = {
     'top50_correlations': correlation_results,
     'clinical_variables': clinical_vars,
     'top10_trends': trend_results,
     'n_samples': len(samples),
     'n_metabolites': X.shape[1],
+    'fdr_method': 'Benjamini-Hochberg, applied within each clinical variable across the '
+                  'fifty top-ranked metabolites',
 }
 
-with open(f'{OUTPUT_DIR}\\analysis9_clinical_correlation.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis9_clinical_correlation.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False, default=str)
 
-corr_df.to_csv(f'{OUTPUT_DIR}\\analysis9_clinical_correlation.csv',
+corr_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis9_clinical_correlation.csv'),
                 index=False, encoding='utf-8-sig')
-trend_df.to_csv(f'{OUTPUT_DIR}\\analysis9_stage_trends.csv',
+trend_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis9_stage_trends.csv'),
                  index=False, encoding='utf-8-sig')
 
 print(f"  结果已保存到: {OUTPUT_DIR}")

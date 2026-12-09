@@ -4,6 +4,8 @@
 加载表达矩阵、临床数据，执行药物过滤和年龄残差化
 """
 
+import os
+
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import LinearRegression
@@ -11,9 +13,12 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # ========== 路径配置 ==========
-BASE_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析'
-EXP_PATH = f'{BASE_DIR}\\exp_download_express.csv'
-CRF_PATH = f'{BASE_DIR}\\临床CRF表.xls'
+# 默认 <repository>/data；可用环境变量 METABO_DATA_DIR 覆盖（数据不随仓库分发）
+_HERE = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.environ.get('METABO_DATA_DIR', os.path.join(os.path.dirname(_HERE), 'data'))
+EXP_PATH = os.path.join(BASE_DIR, 'exp_download_express.csv')
+CRF_PATH = os.path.join(BASE_DIR, '临床CRF表.xls')
+CRF_CSV_PATH = os.path.join(BASE_DIR, 'crf.csv')
 
 # 注释列
 ANNOTATION_COLS = ['ID', 'Metabolite', 'metab_id', 'Library ID', 'level', 'KEGG Compound ID',
@@ -50,7 +55,11 @@ def load_expression_matrix():
 
 def load_clinical_data():
     """加载临床数据"""
-    crf = pd.read_excel(CRF_PATH, engine='xlrd')
+    crf_path = CRF_CSV_PATH if os.path.exists(CRF_CSV_PATH) else CRF_PATH
+    if crf_path.endswith('.csv'):
+        crf = pd.read_csv(crf_path, encoding='utf-8-sig')
+    else:
+        crf = pd.read_excel(crf_path, engine='xlrd')
     
     # 用Sample Analysis Name作为索引（和表达矩阵列名对应）
     crf = crf.set_index('Sample Analysis Name')
@@ -62,7 +71,7 @@ def load_clinical_data():
     crf['Gender_code'] = (crf['Gender'] == 'Male').astype(int)
     
     # 教育程度编码（有序）
-    edu_map = {'Primary School': 1, 'Middle School': 2, 'High School': 3, 
+    edu_map = {'Primary School': 1, 'Elementary School': 1, 'Middle School': 2, 'High School': 3, 
                'College': 4, 'Bachelor': 4, 'Master': 5, 'PhD': 6}
     crf['Education_code'] = crf['Education'].map(edu_map).fillna(3)
     

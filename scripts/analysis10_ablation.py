@@ -50,7 +50,7 @@ def load_crf():
     crf = crf.set_index('Sample Analysis Name')
     crf['Group'] = crf['Group'].astype(str).str.strip()
     crf['Gender_code'] = (crf['Gender'] == 'Male').astype(int)
-    edu_map = {'Primary School': 1, 'Middle School': 2, 'High School': 3,
+    edu_map = {'Primary School': 1, 'Elementary School': 1, 'Middle School': 2, 'High School': 3,
                'College': 4, 'Bachelor': 4, 'Master': 5, 'PhD': 6}
     crf['Education_code'] = crf['Education'].map(edu_map).fillna(3)
     crf['Stage'] = crf['Group'].map(GROUP_STAGE)

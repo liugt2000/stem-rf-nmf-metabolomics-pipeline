@@ -4,6 +4,7 @@
 """
 import sys
 import json
+import os
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
@@ -15,10 +16,12 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.preprocessing import StandardScaler
 from sklearn.base import clone
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get(
+    'METABO_OUT_DIR',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 RANDOM_STATE = 42
 
 print("=" * 70)
@@ -162,10 +165,10 @@ output = {
     'cv_method': '5 repeats x 10-fold stratified CV',
 }
 
-with open(f'{OUTPUT_DIR}\\analysis4_classifier_comparison.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis4_classifier_comparison.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False)
 
-comparison_df.to_csv(f'{OUTPUT_DIR}\\analysis4_classifier_comparison.csv',
+comparison_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis4_classifier_comparison.csv'),
                       index=False, encoding='utf-8-sig')
 
 print(f"\n结果已保存到: {OUTPUT_DIR}")

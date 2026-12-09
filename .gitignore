@@ -14,6 +14,9 @@ data/raw/
 *.xls
 *.xlsx
 
+# Scratch output from the demo smoke test
+results_demo/
+
 # Secrets
 *.env
 .env

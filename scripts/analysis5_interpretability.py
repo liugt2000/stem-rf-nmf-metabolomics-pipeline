@@ -4,6 +4,7 @@
 2. Partial dependence plots（关键代谢物与AD概率的关系）
 3. 个体预测解释（典型样本的特征贡献）
 """
+import os
 import sys
 import json
 import numpy as np
@@ -16,11 +17,16 @@ from sklearn.inspection import permutation_importance, partial_dependence
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
-FIG_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Supplementary_Figures'
+OUTPUT_DIR = os.environ.get('METABO_OUT_DIR',
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         '..', 'results'))
+FIG_DIR = os.environ.get('METABO_FIG_DIR',
+                       os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    '..', 'results', 'Supplementary_Figures'))
+os.makedirs(FIG_DIR, exist_ok=True)
 RANDOM_STATE = 42
 N_ESTIMATORS = 1000
 
@@ -183,7 +189,7 @@ ax2.set_ylabel('Permutation Importance', fontsize=10)
 ax2.set_title(f'(b) MDG vs Permutation (rho={corr:.3f})', fontsize=11, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{FIG_DIR}\\Fig_S4_Interpretability_Importance.png', dpi=300, bbox_inches='tight')
+plt.savefig(os.path.join(FIG_DIR, 'Fig_S4_Interpretability_Importance.png'), dpi=300, bbox_inches='tight')
 plt.close()
 print(f"  保存: Fig_S4_Interpretability_Importance.png")
 
@@ -205,7 +211,7 @@ if pdp_results:
         ax.tick_params(axis='y', labelsize=7)
     
     plt.tight_layout()
-    plt.savefig(f'{FIG_DIR}\\Fig_S5_Partial_Dependence.png', dpi=300, bbox_inches='tight')
+    plt.savefig(os.path.join(FIG_DIR, 'Fig_S5_Partial_Dependence.png'), dpi=300, bbox_inches='tight')
     plt.close()
     print(f"  保存: Fig_S5_Partial_Dependence.png")
 
@@ -229,7 +235,7 @@ output = {
     'test_accuracy': float(test_acc),
 }
 
-with open(f'{OUTPUT_DIR}\\analysis5_interpretability.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis5_interpretability.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False)
 
 print(f"  结果已保存到: {OUTPUT_DIR}")

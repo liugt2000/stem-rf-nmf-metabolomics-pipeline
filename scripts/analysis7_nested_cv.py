@@ -3,6 +3,7 @@
 外层CV：评估泛化性能（5次重复×5折）
 内层CV：特征选择（ANOVA top-k）+ RF超参数优化
 """
+import os
 import sys
 import json
 import numpy as np
@@ -13,11 +14,16 @@ from sklearn.model_selection import StratifiedKFold, GridSearchCV
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get('METABO_OUT_DIR',
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         '..', 'results'))
 RANDOM_STATE = 42
+
+# Gen B 归档的四类准确率（analysis4），用于嵌套 CV 的对照
+REG_ACC = 0.4744
 
 print("=" * 70)
 print("分析7：嵌套交叉验证（Nested CV）")
@@ -124,11 +130,11 @@ print(f"\n  最优参数统计:")
 for key, counts in param_counts.items():
     print(f"    {key}: {counts}")
 
-# 与普通CV比较（之前的结果：48.8%）
+# 与普通CV比较（Gen B 归档值，来自 analysis4）
 print(f"\n  与普通5×10折CV比较:")
-print(f"    普通CV准确率: 48.8%")
+print(f"    普通CV准确率: {REG_ACC*100:.1f}%")
 print(f"    嵌套CV准确率: {overall_acc:.1%}")
-print(f"    差异: {(overall_acc - 0.488)*100:.1f}个百分点")
+print(f"    差异: {(overall_acc - REG_ACC)*100:+.1f}个百分点")
 
 # ========== 保存结果 ==========
 output = {
@@ -141,15 +147,15 @@ output = {
     'best_params_per_fold': [{k: str(v) for k, v in p.items()} for p in best_params_list],
     'param_counts': param_counts,
     'comparison_with_regular_cv': {
-        'regular_cv_accuracy': 0.488,
+        'regular_cv_accuracy': float(REG_ACC),
         'nested_cv_accuracy': float(overall_acc),
-        'difference_pp': float((overall_acc - 0.488) * 100),
+        'difference_pp': float((overall_acc - REG_ACC) * 100),
     },
     'outer_cv': '5-fold stratified',
     'inner_cv': '3-fold stratified with grid search',
 }
 
-with open(f'{OUTPUT_DIR}\\analysis7_nested_cv.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis7_nested_cv.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False)
 
 print(f"\n结果已保存到: {OUTPUT_DIR}")

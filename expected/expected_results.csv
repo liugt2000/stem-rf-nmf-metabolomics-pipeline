@@ -1,0 +1,41 @@
+id,description,source_file,kind,locator,reduce,value,tol_archive,tol_recompute,manuscript_location
+ablation_full_acc,"Four-class accuracy, both safeguards on (pooled over 420 held-out predictions)",ablation_results.json,json,configs.full.accuracy_pooled,,0.4738095238095238,1e-06,0.005,Abstract / Key point / Sec. 3.8
+ablation_none_acc,Accuracy with age residualization switched off,ablation_results.json,json,configs.no_resid.accuracy_pooled,,0.6023809523809524,1e-06,0.005,Sec. 3.8
+ablation_filteroff_acc,Accuracy with the MSI-level filter opened (residualization on),ablation_results.json,json,configs.bi_ii_resid.accuracy_pooled,,0.4857142857142857,1e-06,0.005,Sec. 3.8 / Fig. S3
+ablation_bothoff_acc,Accuracy with both components switched off,ablation_results.json,json,configs.bi_ii_raw.accuracy_pooled,,0.5880952380952381,1e-06,0.005,Sec. 3.8
+ablation_full_fold_sd,Between-fold SD of the headline accuracy,ablation_results.json,json,configs.full.fold_acc_sd,,0.1356955106292698,1e-06,0.005,Abstract (47.4 +/- 13.6)
+ablation_full_kappa,"Cohen's kappa, headline model",ablation_results.json,json,configs.full.kappa,,0.23589215888042814,1e-06,0.005,Sec. 3.8
+ablation_full_macro_f1,"Macro-F1, headline model",ablation_results.json,json,configs.full.macro_f1,,0.354277810709346,1e-06,0.005,Sec. 3.8
+ablation_full_sens_AD,"Sensitivity for AD, headline model",ablation_results.json,json,configs.full.per_class_sensitivity.AD,,0.8068965517241379,1e-06,0.005,Sec. 3.8 (81%)
+perm_p,Permutation test P value (100 label shuffles),analysis1_results.json,json,permutation_p_value,,0.019801980198019802,1e-06,0.005,Sec. 3.2 / Fig. S1
+perm_mean,Mean accuracy of the permutation null,analysis1_results.json,json,permutation_mean,,0.3082142857142857,1e-06,0.005,Fig. S1 (30.8%)
+boot_lower,Lower bound of the bootstrap 95% CI over held-out predictions,analysis1_results.json,json,bootstrap_ci_lower,,0.34523809523809523,1e-06,0.005,Sec. 3.2 (42.9-51.9)
+boot_upper,Upper bound of the bootstrap 95% CI,analysis1_results.json,json,bootstrap_ci_upper,,0.5595238095238095,1e-06,0.005,Sec. 3.2 (42.9-51.9)
+loocv_acc,Leave-one-out accuracy,analysis1_results.json,json,loocv_accuracy,,0.4523809523809524,1e-06,0.005,Sec. 3.2
+rf_acc,"Random Forest accuracy, 5 x 10-fold (archived run)",analysis4_classifier_comparison.json,json,classifiers.Random Forest.accuracy,,0.4738095238095238,1e-06,0.005,Sec. 3.4
+rf_std,Random Forest between-fold SD,analysis4_classifier_comparison.json,json,classifiers.Random Forest.accuracy_std,,0.1356955106292698,1e-06,0.005,Sec. 3.4
+rf_macro_f1,Random Forest macro-F1,analysis4_classifier_comparison.json,json,classifiers.Random Forest.macro_f1,,0.354277810709346,1e-06,0.005,Table 2
+rf_sens_CG,"Random Forest sensitivity, control arm",analysis4_classifier_comparison.json,json,classifiers.Random Forest.sensitivities.CG,,0.02,1e-06,0.005,Sec. 3.4 (2%)
+rf_sens_MCI,"Random Forest sensitivity, MCI",analysis4_classifier_comparison.json,json,classifiers.Random Forest.sensitivities.MCI,,0.48695652173913045,1e-06,0.005,Sec. 3.4 (49%)
+rho_top100,"Spearman rho, Gini vs permutation importance over the 100 permuted features",analysis5b_importance_dump.json,json,rho_top100,,0.22678100326157874,1e-06,0.005,Sec. 3.5 / Fig. S4
+p_top100,P value for that rho,analysis5b_importance_dump.json,json,p_top100,,0.023271621878099117,1e-06,0.005,Sec. 3.5 / Fig. S4
+n_features_total,B(i) features entering the model,analysis5b_importance_dump.json,json,n_features_total,,1966,1e-06,0.005,"Abstract (1,966)"
+n_features_permuted,Features carrying a non-zero permutation score,analysis5b_importance_dump.json,json,n_features_permuted,,100,1e-06,0.005,Fig. S4 legend
+rfe_acc,Accuracy with the RFE top-200 panel,analysis6_feature_selection.json,json,strategies.RFE (top 200).accuracy,,0.4976190476190476,1e-06,0.005,Sec. 3.7 (49.8%)
+anova500_acc,Accuracy with the ANOVA top-500 panel,analysis6_feature_selection.json,json,strategies.Univariate ANOVA (top 500).accuracy,,0.42857142857142855,1e-06,0.005,Sec. 3.7 (42.9%)
+lasso_acc,Accuracy with the LASSO panel,analysis6_feature_selection.json,json,strategies.LASSO (non-zero coef).accuracy,,0.4928571428571429,1e-06,0.005,Sec. 3.7
+jaccard_top50,Mean cross-fold Jaccard of the top-50 panel,analysis6b_selection_stability.json,json,50.mean_within_repeat,,0.4655278291694229,1e-06,0.005,Sec. 3.7
+features_every_fold_50,Top-50 features selected in every fold,analysis6b_selection_stability.json,json,50.features_in_every_fold,,10,1e-06,0.005,Sec. 3.7
+nested_acc,Nested cross-validation accuracy (5 outer folds),analysis7_nested_cv.json,json,nested_cv_accuracy,,0.4523809523809524,1e-06,0.005,Sec. 5 / Fig. S6
+nested_sd,SD of the nested CV accuracy,analysis7_nested_cv.json,json,nested_cv_accuracy_std,,0.08656507442800845,1e-06,0.005,Sec. 5 / Fig. S6
+nmf2_silhouette,Silhouette of the k = 2 NMF solution,analysis8_nmf_clustering.json,json,nmf_k_comparison.2.silhouette,,0.05456779540772794,1e-06,0.005,Sec. 3.9 / Fig. S7
+nmf2_cophenetic,"Cophenetic correlation, k = 2",analysis8_nmf_clustering.json,json,nmf_k_comparison.2.cophenetic_correlation,,0.7568667832518005,1e-06,0.005,Sec. 3.9
+nmf2_r2x,R2X of the k = 2 NMF solution,analysis8_nmf_clustering.json,json,nmf_k_comparison.2.r2x,,0.9904901244046715,1e-06,0.005,Sec. 3.9
+nmf2_size0,Size of NMF subtype 0,analysis8_nmf_clustering.json,json,nmf_k_comparison.2.subtype_sizes.0,,59,1e-06,0.005,Sec. 3.9 (59/25)
+nmf2_size1,Size of NMF subtype 1,analysis8_nmf_clustering.json,json,nmf_k_comparison.2.subtype_sizes.1,,25,1e-06,0.005,Sec. 3.9 (59/25)
+anova_top50_cv_acc,ANOVA top-50 single-method baseline (fold mean),single_method_baseline.json,json,anova_top50.fold_acc_mean,,0.5303,1e-06,0.005,Sec. 3.7
+anova_top200_cv_acc,ANOVA top-200 single-method baseline (fold mean),single_method_baseline.json,json,anova_top200.fold_acc_mean,,0.4569,1e-06,0.005,Sec. 3.7 (45.7 +/- 13.5)
+paired_p_ttest,"Paired t-test, top-50 vs all-feature forest across 50 folds",single_method_paired.json,json,paired.p_ttest,,0.00387,1e-06,0.005,Sec. 3.7
+age_fdr_hits,Clinical features with an age association surviving BH-FDR 0.05,analysis9_clinical_correlation.csv,csv,Age_fdr < 0.05,count,1,1e-06,0.005,Sec. 3.10 / S9
+sulfonamide_age_rho,Spearman rho between that feature and age,analysis9_clinical_correlation.csv,csv,Age_fdr < 0.05,Age_rho,-0.3538788824162257,1e-06,0.005,Sec. 3.10 (rho = -0.35)
+sulfonamide_age_fdr,BH-FDR of that rho,analysis9_clinical_correlation.csv,csv,Age_fdr < 0.05,Age_fdr,0.04794709563015524,1e-06,0.005,Sec. 3.10 (FDR = 0.048)

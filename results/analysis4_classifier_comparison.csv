@@ -1,0 +1,6 @@
+﻿Classifier,Accuracy,Std,Macro_F1,CG,SCD,MCI,AD
+Random Forest,47.4%,13.6%,0.354,2%,23%,49%,81%
+SVM (RBF),48.6%,11.6%,0.339,0%,15%,51%,89%
+Gradient Boosting,55.2%,12.3%,0.576,80%,35%,40%,74%
+Logistic Regression,23.6%,16.2%,0.249,16%,18%,38%,19%
+k-NN (k=5),44.0%,14.2%,0.471,64%,43%,51%,32%

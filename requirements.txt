@@ -1,6 +1,10 @@
-# Analysis environment (conda env cptac_env, Windows)
-numpy>=2.0.2
-pandas>=2.3.3
-scipy>=1.13.1
-scikit-learn>=1.6.1
-matplotlib>=3.9.4
+# Analysis environment used for the v1.3 archive
+# Python 3.13.14
+numpy==2.5.4
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+# optional: only needed if you read the original clinical workbook (.xls)
+# instead of crf.csv
+xlrd==2.0.2

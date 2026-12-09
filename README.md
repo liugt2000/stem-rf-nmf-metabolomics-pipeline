@@ -1,88 +1,126 @@
-# STEM–RF–NMF Metabolomics Pipeline for Confounding-Adjusted, Contamination-Aware Biomarker Discovery in the Alzheimer's Disease Continuum
+# A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM–RF–NMF applied to the Alzheimer's disease continuum
 
-This repository provides the full Python implementation behind the manuscript *"A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM–RF–NMF applied to the Alzheimer's disease continuum"* (submitted to *Briefings in Bioinformatics*).
+Code, archived results and verification tables for the manuscript submitted to
+*Briefings in Bioinformatics* (Case Study).
 
-Non-targeted LC-MS metabolomics of **84 human fecal samples** (HC n=10, SCD n=22, MCI n=23, AD n=29) were analyzed with a three-stage pipeline: (1) STEM-based progressive-pattern discovery adapted to ordinal disease stages, (2) age-residualized Random Forest biomarker selection with pharmaceutical/xenobiotic filtering, and (3) NMF molecular subtyping. All numbers below match the current manuscript and release **v1.2**.
+The pipeline takes an untargeted LC-MS feature matrix plus a clinical table and
+analyses it in three stages: STEM-style progressive-pattern discovery across
+ordinal disease stages, an age/education/sex-residualized Random Forest with a
+pharmaceutical and xenobiotic filter, and NMF molecular subtyping. Every number
+reported in the manuscript is archived under `results/` and indexed in
+`expected/expected_results.csv`, so a reader can check the paper against the
+archive without re-running anything.
 
-## Contents
-
-| Path | What it contains |
-|---|---|
-| `scripts/` | Analysis pipeline, numbered in execution order (analysis1–9, data_processing, figure generation, verification) |
-| `results/` | Key result tables as CSV (Analysis_Results, Tables, Data_Verification) |
-| `data/AVAILABILITY.md` | How to obtain the raw / restricted data |
-| `requirements.txt` | Software and package versions used |
-
-## Repository layout / workflow
-
-```
-data_processing.py            # CRF processing; Table 1 demographics + key metabolite stats
-analysis_utils.py             # Shared helpers (STEM ordering, residualization, metrics)
-analysis1_permutation_bootstrap.py  # Permutation test (p=0.010, 100 shuffles) and bootstrap CI [42.9%, 51.9%]
-analysis2_sensitivity.py      # Age-correction arms (residualization / ComBat / age binning)
-analysis3_counterfactual.py   # Ablation ladder: accuracy, xenobiotic proportion, NMF age split
-analysis4_classifier_comparison.py  # Five classifiers (GB highest 55.2%; RF 47.4% retained)
-analysis5_interpretability.py # MDG vs permutation importance (Spearman rho=0.288)
-analysis6_feature_selection.py      # All features vs ANOVA top-50/top-200 (Jaccard stability)
-analysis7_nested_cv.py        # Nested CV (41.5%) vs regular CV (47.4%)
-analysis8_nmf_clustering.py   # NMF k=2 subtyping (59/25; sil 0.055, cophenetic 0.757) + clustering ARI
-analysis9_clinical_correlation.py   # Metabolite–clinical correlation (no FDR-significant hits for MMSE/HAMD/HAMA)
-generate_main_figures_v2.py   # Main figures Figure 1–6 + graphical abstract
-generate_supplementary_figures.py  # Supplementary figures S1–S10
-verify_core_numbers.py        # Cross-checks headline numbers against results/
-```
-
-## Reproduce
-
-1. Obtain the data (see `data/AVAILABILITY.md`) and place it locally.
-2. **Adjust the hard-coded absolute input/output paths** at the top of each script (they currently point to the original analysis machine) to your local layout: `data/raw/` for the feature matrix `exp_download_express.csv` and clinical CRF table, `results/` for outputs.
-3. Install dependencies and run the scripts in the order listed above.
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-python scripts/data_processing.py
-python scripts/analysis1_permutation_bootstrap.py
-# ... analysis2–9 in order, then:
-python scripts/generate_main_figures_v2.py
-python scripts/generate_supplementary_figures.py
-python scripts/verify_core_numbers.py
+
+# 1. check the archive against the manuscript (no data needed, ~5 s)
+python verify.py
+
+# 2. smoke-test the code on the bundled synthetic demo (~2 min)
+python run_all.py --preset demo --data data/demo --out results_demo
 ```
 
-- Runtime: minutes on a standard desktop (n=84; cross-validation and permutations are the slowest steps).
-- Random seeds are fixed inside the scripts for reproducibility.
-- Age is residualized within the training fold in the leakage-aware variant; the main-text estimate uses a matrix residualized on the merged 84 samples, and the fold-wise variant is reported as a sensitivity analysis (54.3%).
+Both commands exit non-zero if anything disagrees. `verify.py` prints one line
+per number in the manuscript, with the location in the paper it belongs to.
 
-## Data sources
+## Reproducing the real analysis
 
-- **Raw LC-MS data**: submitted to MetaboLights under submission identifier **MJ20240416348** (to be released publicly upon manuscript acceptance; the accession will be updated here).
-- **Clinical data**: restricted for ethical/privacy reasons (ethics approval **JAMHC-IRB-202201**); available from the corresponding author upon reasonable request.
-- **Note on group labels**: the original clinical records and analysis scripts use **CG** ("control group") for the control arm; the manuscript uniformly uses **HC** (healthy controls). They refer to the same subjects.
+```bash
+# put the two input files in data/ (see data/AVAILABILITY.md), then
+python run_all.py --preset all --data data --out results
+python verify.py --recompute --results results
+```
 
-## Key results reproduced here
+`--preset all` runs 16 analysis stages and 2 figure stages in dependency order and
+stops at the first failure, writing one log per stage under `results/logs/`.
+`verify.py --recompute` re-checks the fresh outputs with a tolerance that absorbs
+library-version drift instead of demanding bit-identical floats.
 
-- Two-stage accuracy decomposition: **60.3% → 47.4% (−12.8 pp** for age residualization; opening the xenobiotic filter recovers **+1.2 pp**; removing both corrections costs **+11.4 pp**; chance 25%).
-- STEM: **2 significant profiles** (MCI-peak n=642, early-rise n=371; P=0.001, FDR=0.025) covering **1,013/1,966** B(i) metabolites.
-- Age-residualized RF: four-class accuracy **47.4% ± 13.6%** (κ=0.236, macro-F1=0.354); ROC AUC HC/SCD/MCI/AD **0.996/0.623/0.725/0.761**; sensitivity **2/23/49/81%**.
-- NMF k=2: subtypes **59/25**; silhouette 0.055, cophenetic 0.757, R²X=0.991; mean ARI against four clustering algorithms 0.340.
-- Permutation p=0.010 (100 label shuffles, null mean 0.309); bootstrap 95% CI [42.9%, 51.9%]; nested CV 41.5% ± 10.8% vs regular CV 47.4%.
-- Cross-method integration: 3-way intersection = 2 metabolites from one archived run; pairwise 31/42/3; the archived intersection is threshold-dependent for the recomputable subset (1 metabolite at top-50 against 2.0 expected by chance).
+## Repository map
 
-## Software environment
+| Path | Contents |
+|---|---|
+| `scripts/` | The pipeline, numbered in execution order; `analysis_utils.py` holds the shared loaders, the covariate residualization and the metric helpers |
+| `results/` | The archived run: JSON/CSV for every analysis, `figures_v13/` for every panel, `Tables/` for Tables 1–3 |
+| `expected/expected_results.csv` | 40 numbers from the manuscript, each with the file and JSON path it comes from |
+| `expected/SHA256SUMS` | Checksums of the archived results, figures and demo data |
+| `data/AVAILABILITY.md` | Where the real data live and what cannot be redistributed |
+| `data/SCHEMA.md` | Exact input format: columns, coding rules, label conventions |
+| `data/demo/` | Synthetic 60 × 400 dataset with the same schema, plus its generator |
+| `legacy/` | Superseded scripts, kept for provenance only — do not run them |
+| `run_all.py`, `verify.py` | Orchestrator and verifier |
 
-- Python 3.9, numpy 2.0.2, pandas 2.3.3, scipy 1.13.1, scikit-learn 1.6.1, matplotlib 3.9.4 (conda env `cptac_env`).
+## What each stage produces
+
+| Script | Output | Manuscript |
+|---|---|---|
+| `data_processing.py` | `results/Tables/Table_01_Demographics.csv` | Table 1 |
+| `analysis1_permutation_bootstrap.py` | `analysis1_results.json`, permutation and bootstrap arrays | Sec. 3.2, Fig. S1 |
+| `analysis2_sensitivity.py` | sensitivity of the correction choice | Supplementary Note S1 |
+| `analysis3_counterfactual.py` | corrected vs uncorrected side by side | Sec. 3.3 |
+| `analysis4_classifier_comparison.py` | five classifiers under one CV protocol | Sec. 3.4, Table 2 |
+| `analysis5_interpretability.py` | Gini vs permutation importance | Sec. 3.5, Fig. S4 |
+| `analysis5b_importance_dump.py` | the 100-feature importance dump behind that rho | Fig. S4 |
+| `analysis6_feature_selection.py` | all-features vs ANOVA / RFE / LASSO | Sec. 3.7, Fig. S5 |
+| `analysis6b_selection_stability.py` | cross-fold Jaccard of the selected panels | Sec. 3.7, Fig. S5b |
+| `analysis7_nested_cv.py` | nested cross-validation | Sec. 5, Fig. S6 |
+| `analysis8_nmf_clustering.py` | NMF k comparison, clustering ARI | Sec. 3.9, Figs. S7–S8 |
+| `analysis9_clinical_correlation.py` | metabolite–clinical correlations with BH-FDR | Sec. 3.10, Fig. S9 |
+| `analysis10_ablation.py` | 2 × 2 ablation of both safeguards | Sec. 3.8, Fig. S3 |
+| `analysis11_age_correction_rep10.py` | four age-correction arms | Sec. 3.8 |
+| `analysis13_single_method.py` | single-method baselines | Sec. 3.7 |
+| `analysis14_paired_feature_selection.py` | fold-wise paired test | Sec. 3.7 |
+| `generate_main_figures_v3.py` | Figures 1, 3, 4, 6 | Main text |
+| `generate_supplementary_figures_v3.py` | Figures S1–S10 | Supplementary |
+
+## Runtime
+
+| Preset | Data | Time |
+|---|---|---|
+| `verify.py` | archive only | seconds |
+| `demo` | 60 × 400 synthetic | a few minutes |
+| `analysis` | 84 × 1,966 real matrix | 45–70 min on 8 cores |
+| `figures` | archived results | about a minute |
+
+The repeated cross-validation stages (analysis4, analysis10–14) dominate the cost:
+5 repeats × 10 folds with 1,000-tree forests.
+
+## Environment
+
+Pinned in `requirements.txt`: Python 3.13, numpy 2.5, pandas 3.1, scipy 1.18,
+scikit-learn 1.9.1, matplotlib 3.11. See `REPRODUCIBILITY.md` for what changes
+across library versions and why `verify.py --recompute` uses a tolerance.
+
+## Known limits
+
+The cohort is a single 84-participant series with no external validation; the
+accuracy figures are internal benchmarks, not diagnostic performance claims. The
+member lists behind the cross-method intersection in Sec. 3.6 were not archived,
+so that count is reported as the output of one run rather than as independent
+corroboration. See `REPRODUCIBILITY.md` for the full list of what the package
+does and does not settle.
 
 ## Citation
 
-If you use this package, please cite both the manuscript and the archived release:
-
-> Feng Y, Wu R, Kong L, Liu G. A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM–RF–NMF applied to the Alzheimer's disease continuum. *Briefings in Bioinformatics* (under review).
-
-> Code/data archive (Zenodo, concept DOI, always points to the latest version): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23954816.svg)](https://doi.org/10.5281/zenodo.23954816)
+Feng Y, Kong L, Wu R, Liu G, Sha S. *A confounding-adjusted, contamination-aware
+pipeline for stage-structured metabolomics: STEM–RF–NMF applied to the Alzheimer's
+disease continuum.* Briefings in Bioinformatics (under review). Code and archived
+results: Zenodo, concept DOI 10.5281/zenodo.23954816 (always resolves to the latest
+release). Machine-readable metadata is in `CITATION.cff` and `.zenodo.json`.
 
 ## License
 
-MIT; see [LICENSE](LICENSE).
+MIT for the code; see `LICENSE`. The demo dataset is synthetic and carries no
+restriction. The real cohort data are **not** covered by this licence — see
+`data/AVAILABILITY.md`.
 
 ## Contact
 
-Corresponding author: Gentao Liu, Shanghai Cellpeutics Biotech Co. Ltd., Shanghai, China.
+Corresponding author: Shuang Sha, Shanghai Key Laboratory of Molecular Imaging,
+Jiading District Central Hospital Affiliated Shanghai University of Medicine and
+Health Sciences; shas@sumhs.edu.cn; ORCID 0000-0002-9372-5654.
+Co-corresponding author: Gentao Liu, Shanghai Cellpeutics Biotech Co. Ltd;
+liugt@cellpeutics.cn.

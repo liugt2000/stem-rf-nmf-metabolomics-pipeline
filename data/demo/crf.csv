@@ -1,0 +1,61 @@
+﻿Sample Analysis Name,Group,Age,Gender,Education,Duration,MMSE,HAMD,HAMA
+CG_01,CG,51,Male,Bachelor,1,24,2,0
+CG_02,CG,68,Female,Middle School,0,24,1,0
+CG_03,CG,61,Male,PhD,0,28,3,2
+CG_04,CG,80,Male,Primary School,0,27,2,5
+CG_05,CG,79,Male,College,0,30,0,0
+CG_06,CG,66,Female,PhD,1,28,0,1
+CG_07,CG,78,Male,Primary School,0,25,3,2
+CG_08,CG,62,Male,Primary School,0,28,3,3
+CG_09,CG,70,Male,Master,0,27,0,2
+CG_10,CG,70,Female,PhD,0,28,0,1
+CG_11,CG,65,Male,Master,0,26,5,2
+CG_12,CG,67,Male,High School,0,30,1,0
+SCD_01,SCD,56,Male,Master,1,28,2,2
+SCD_02,SCD,67,Male,Bachelor,0,24,5,4
+SCD_03,SCD,75,Male,Master,0,26,5,3
+SCD_04,SCD,63,Male,PhD,2,28,2,1
+SCD_05,SCD,62,Male,College,0,26,6,3
+SCD_06,SCD,80,Male,PhD,2,28,3,0
+SCD_07,SCD,66,Male,Middle School,1,28,4,0
+SCD_08,SCD,66,Male,Middle School,0,26,1,1
+SCD_09,SCD,75,Female,College,0,28,3,5
+SCD_10,SCD,65,Male,Master,1,29,2,4
+SCD_11,SCD,76,Female,High School,1,26,1,1
+SCD_12,SCD,78,Male,College,1,30,3,1
+SCD_13,SCD,60,Male,High School,0,29,5,6
+SCD_14,SCD,69,Male,Elementary School,2,27,2,3
+SCD_15,SCD,66,Female,Elementary School,1,26,7,1
+SCD_16,SCD,67,Male,Elementary School,0,26,4,6
+MCI_01,MCI,71,Female,Middle School,2,29,5,4
+MCI_02,MCI,80,Female,College,0,28,4,3
+MCI_03,MCI,72,Male,Bachelor,2,24,5,3
+MCI_04,MCI,66,Male,High School,0,25,6,3
+MCI_05,MCI,69,Female,PhD,2,22,4,10
+MCI_06,MCI,63,Male,College,0,25,1,0
+MCI_07,MCI,71,Female,PhD,1,26,3,5
+MCI_08,MCI,68,Male,Elementary School,0,23,4,5
+MCI_09,MCI,71,Female,Master,3,23,6,7
+MCI_10,MCI,74,Male,Elementary School,2,24,4,1
+MCI_11,MCI,77,Male,Middle School,0,26,5,6
+MCI_12,MCI,73,Female,PhD,1,27,9,3
+MCI_13,MCI,71,Male,Middle School,1,24,5,6
+MCI_14,MCI,66,Male,Primary School,0,22,4,3
+MCI_15,MCI,58,Female,College,1,26,4,3
+MCI_16,MCI,85,Female,Bachelor,2,21,7,11
+AD_01,AD,77,Male,High School,3,14,8,8
+AD_02,AD,76,Male,Bachelor,5,21,9,7
+AD_03,AD,68,Male,High School,3,18,6,7
+AD_04,AD,73,Female,Elementary School,2,20,5,8
+AD_05,AD,75,Female,PhD,4,19,7,5
+AD_06,AD,67,Male,Primary School,3,19,8,5
+AD_07,AD,87,Male,Elementary School,4,18,8,7
+AD_08,AD,82,Male,College,2,22,8,9
+AD_09,AD,71,Male,Bachelor,2,16,7,6
+AD_10,AD,71,Male,Master,3,18,8,8
+AD_11,AD,80,Male,Middle School,2,13,7,4
+AD_12,AD,68,Male,Bachelor,5,16,6,5
+AD_13,AD,89,Female,Master,4,18,9,7
+AD_14,AD,74,Female,High School,4,20,8,5
+AD_15,AD,72,Male,High School,1,17,6,3
+AD_16,AD,78,Female,High School,3,18,8,6

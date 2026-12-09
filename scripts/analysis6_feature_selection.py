@@ -6,6 +6,7 @@
 3. 递归特征消除（RFE）
 4. LASSO特征选择
 """
+import os
 import sys
 import json
 import numpy as np
@@ -19,10 +20,12 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.base import clone
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get('METABO_OUT_DIR',
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         '..', 'results'))
 RANDOM_STATE = 42
 N_ESTIMATORS = 1000
 
@@ -214,10 +217,10 @@ output = {
     'cv_method': '5 repeats x 10-fold stratified CV',
 }
 
-with open(f'{OUTPUT_DIR}\\analysis6_feature_selection.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis6_feature_selection.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False)
 
-comparison_df.to_csv(f'{OUTPUT_DIR}\\analysis6_feature_selection.csv',
+comparison_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis6_feature_selection.csv'),
                       index=False, encoding='utf-8-sig')
 
 print(f"\n结果已保存到: {OUTPUT_DIR}")

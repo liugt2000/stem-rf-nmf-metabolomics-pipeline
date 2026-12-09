@@ -1,21 +1,21 @@
 {
   "all_features": {
-    "fold_mean": 0.4886,
-    "fold_sd": 0.1309,
-    "pooled": 0.4881
+    "fold_mean": 0.4744,
+    "fold_sd": 0.1357,
+    "pooled": 0.4738
   },
   "anova_top50": {
-    "fold_mean": 0.5447,
-    "fold_sd": 0.1469,
-    "pooled": 0.5429
+    "fold_mean": 0.5303,
+    "fold_sd": 0.1429,
+    "pooled": 0.5286
   },
   "paired": {
-    "mean_diff_pp": 5.61,
-    "sd_diff_pp": 13.04,
-    "t": 3.012,
-    "p_ttest": 0.0041,
-    "p_wilcoxon": 0.00297,
-    "n_folds_top50_better": 20,
+    "mean_diff_pp": 5.58,
+    "sd_diff_pp": 12.89,
+    "t": 3.033,
+    "p_ttest": 0.00387,
+    "p_wilcoxon": 0.00493,
+    "n_folds_top50_better": 25,
     "n_folds": 50
   }
 }

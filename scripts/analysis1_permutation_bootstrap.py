@@ -20,7 +20,7 @@ import sys
 import time
 import json
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import (load_expression_matrix, load_clinical_data, 
                             filter_by_level, log_transform, age_residualization,
                             get_sample_groups, GROUP_ORDER)
@@ -30,7 +30,9 @@ N_ESTIMATORS = 1000  # RF树数量（和论文一致）
 N_PERMUTATIONS = 500  # 置换次数
 N_BOOTSTRAP = 1000  # Bootstrap次数
 RANDOM_STATE = 42
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get(
+    'METABO_OUT_DIR',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 
 import os
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -304,12 +306,12 @@ def main():
             }
     
     # 保存JSON
-    with open(f'{OUTPUT_DIR}\\analysis1_results.json', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUTPUT_DIR, 'analysis1_results.json'), 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     
     # 保存numpy数组
-    np.save(f'{OUTPUT_DIR}\\analysis1_perm_accuracies.npy', perm_accs)
-    np.save(f'{OUTPUT_DIR}\\analysis1_boot_accuracies.npy', boot_accs)
+    np.save(os.path.join(OUTPUT_DIR, 'analysis1_perm_accuracies.npy'), perm_accs)
+    np.save(os.path.join(OUTPUT_DIR, 'analysis1_boot_accuracies.npy'), boot_accs)
     
     print(f"\nLOOCV准确率: {loocv_acc:.1%}")
     print(f"5次重复×10折CV准确率: {rep10_acc:.1%}")

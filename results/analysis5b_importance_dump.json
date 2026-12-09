@@ -1,0 +1,612 @@
+{
+  "n_features_total": 1966,
+  "n_features_permuted": 100,
+  "rho_all_features": 0.2878774503251941,
+  "p_all_features": 7.929493468404592e-39,
+  "rho_top100": 0.22678100326157874,
+  "p_top100": 0.023271621878099117,
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.5769230769230769,
+  "top100": [
+    {
+      "name": "Geranyl acetone",
+      "mdg": 0.007980597930278699,
+      "perm_mean": 0.09615384615384616,
+      "perm_std": 0.03545978637420344
+    },
+    {
+      "name": "'3-(5-cyclopropyl-1,3,4-oxadiazol-2-yl)-2-[(4-methylphenyl)thio]pyridine'",
+      "mdg": 0.004258917635147309,
+      "perm_mean": 0.0923076923076923,
+      "perm_std": 0.04615384615384617
+    },
+    {
+      "name": "Creatine",
+      "mdg": 0.0015719007321685042,
+      "perm_mean": 0.06538461538461536,
+      "perm_std": 0.030039421830410223
+    },
+    {
+      "name": "10-hydroxydecanoic acid",
+      "mdg": 0.003239306954281027,
+      "perm_mean": 0.06153846153846152,
+      "perm_std": 0.03076923076923079
+    },
+    {
+      "name": "Pro gln arg",
+      "mdg": 0.0014653153570078521,
+      "perm_mean": 0.06153846153846151,
+      "perm_std": 0.025512498387349238
+    },
+    {
+      "name": "N-[2-(2,4-dimethyl-1,3-thiazol-5-yl)ethyl]-2,4,5-trimethylbenzenesulfonamide",
+      "mdg": 0.0022754144989140094,
+      "perm_mean": 0.046153846153846136,
+      "perm_std": 0.03768445758127966
+    },
+    {
+      "name": "1-[4-(4-chlorophenyl)piperazin-1-yl]-N-propan-2-ylisoquinoline-7-carboxamide",
+      "mdg": 0.00289891846348564,
+      "perm_mean": 0.04615384615384612,
+      "perm_std": 0.02307692307692306
+    },
+    {
+      "name": "Phe Glu His",
+      "mdg": 0.0016718450197428737,
+      "perm_mean": 0.04230769230769228,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Eupatilin",
+      "mdg": 0.0014161625937970592,
+      "perm_mean": 0.04230769230769228,
+      "perm_std": 0.026923076923076904
+    },
+    {
+      "name": "Orthothymotinic acid",
+      "mdg": 0.001876713223907164,
+      "perm_mean": 0.04230769230769228,
+      "perm_std": 0.026923076923076904
+    },
+    {
+      "name": "Altamisic acid",
+      "mdg": 0.0014882709905844782,
+      "perm_mean": 0.04230769230769228,
+      "perm_std": 0.020712172335132693
+    },
+    {
+      "name": "4-methyl-5-thiazoleethanol",
+      "mdg": 0.001759348874689012,
+      "perm_mean": 0.038461538461538436,
+      "perm_std": 0.0
+    },
+    {
+      "name": "LP44",
+      "mdg": 0.002664122780718226,
+      "perm_mean": 0.038461538461538436,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Delta4-dafachronic acid",
+      "mdg": 0.004123418087009235,
+      "perm_mean": 0.03461538461538459,
+      "perm_std": 0.020712172335132693
+    },
+    {
+      "name": "Citrazinic Acid",
+      "mdg": 0.0024582894635936233,
+      "perm_mean": 0.03461538461538459,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "9-methyluric acid",
+      "mdg": 0.001703713684695867,
+      "perm_mean": 0.03461538461538459,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "'1,2,3,4-tetramethyl-1,3-cyclopentadiene'",
+      "mdg": 0.0025650068814571316,
+      "perm_mean": 0.03076923076923075,
+      "perm_std": 0.02307692307692306
+    },
+    {
+      "name": "Undecanedioic acid",
+      "mdg": 0.0014470908628906455,
+      "perm_mean": 0.03076923076923075,
+      "perm_std": 0.015384615384615373
+    },
+    {
+      "name": "Tridecanedioic acid",
+      "mdg": 0.0014502087179343631,
+      "perm_mean": 0.026923076923076904,
+      "perm_std": 0.01762529113444553
+    },
+    {
+      "name": "Trp Ala",
+      "mdg": 0.001580148170856697,
+      "perm_mean": 0.026923076923076904,
+      "perm_std": 0.01762529113444553
+    },
+    {
+      "name": "5-methoxysalicylic acid sulfate",
+      "mdg": 0.001981909389851989,
+      "perm_mean": 0.026923076923076904,
+      "perm_std": 0.01762529113444553
+    },
+    {
+      "name": "N-(4-methylpyridin-2-yl)-4-phenyl-1,3-thiazol-2-amine",
+      "mdg": 0.002583283644900564,
+      "perm_mean": 0.02307692307692306,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Arg Glu Asp Arg",
+      "mdg": 0.0022716950874858205,
+      "perm_mean": 0.02307692307692306,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Docosahexaenoic acid ethyl ester",
+      "mdg": 0.0014256707925069706,
+      "perm_mean": 0.02307692307692306,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Omdm-1",
+      "mdg": 0.0018874183694594056,
+      "perm_mean": 0.02307692307692306,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "3-Phenyl-1-(2,4,6-trihydroxyphenyl)propan-1-one",
+      "mdg": 0.0036106781200935505,
+      "perm_mean": 0.019230769230769218,
+      "perm_std": 0.025800784355766788
+    },
+    {
+      "name": "3-methyl-5-[1-[(2-methyl-1,3-thiazol-4-yl)methyl]azetidin-3-yl]-1,2,4-oxadiazole",
+      "mdg": 0.0016047291389910225,
+      "perm_mean": 0.019230769230769218,
+      "perm_std": 0.019230769230769218
+    },
+    {
+      "name": "N1-(2-{[(benzylamino)carbothioyl]amino}ethyl)-2-(4-hydroxyphenyl)acetamide",
+      "mdg": 0.0024399112895259,
+      "perm_mean": 0.019230769230769218,
+      "perm_std": 0.019230769230769218
+    },
+    {
+      "name": "N-oleoyl-l-serine",
+      "mdg": 0.0018337759369852719,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Beta-febrifugine",
+      "mdg": 0.001427811599658424,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Columbamine",
+      "mdg": 0.0014599923807491445,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "N-phenylacetylglutamine",
+      "mdg": 0.001552390271690662,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "5-nitro-2-phenylpropylaminobenzoic acid [nppb]",
+      "mdg": 0.0013686792441108537,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "4-Pyridoxic Acid",
+      "mdg": 0.004922514998320706,
+      "perm_mean": 0.015384615384615375,
+      "perm_std": 0.018842228790639817
+    },
+    {
+      "name": "Glycerol",
+      "mdg": 0.0018178196521564502,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "17-phenyl trinor prostaglandin d2",
+      "mdg": 0.0018336507223160907,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Curvulinic acid (2-Acetyl-3,5-dihydroxyphenyl)acetic acid",
+      "mdg": 0.0026966151082452507,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Leukotriene B4",
+      "mdg": 0.0020900793782174503,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Ala ala",
+      "mdg": 0.001411711380802368,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Asp Thr Val Thr Phe",
+      "mdg": 0.0015353851971488728,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Fa(12:3+2o)",
+      "mdg": 0.001493379618564328,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "'3,5-dihydroxydecanoic acid'",
+      "mdg": 0.001793280586953228,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "'13,14-dihydro-15-keto-tetranor pgf1beta'",
+      "mdg": 0.0017548386497725594,
+      "perm_mean": 0.01153846153846153,
+      "perm_std": 0.017625291134445525
+    },
+    {
+      "name": "Serotonin",
+      "mdg": 0.002647104195489743,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615375
+    },
+    {
+      "name": "His Arg Val",
+      "mdg": 0.0013627821261178224,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615375
+    },
+    {
+      "name": "Peg n12",
+      "mdg": 0.001494285470744242,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615375
+    },
+    {
+      "name": "Thymidine 5'-monophosphate",
+      "mdg": 0.0022702986929221468,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615375
+    },
+    {
+      "name": "Epiafzelechin trimethyl ether",
+      "mdg": 0.002080294569504636,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.02307692307692306
+    },
+    {
+      "name": "Nicotinic acid",
+      "mdg": 0.0016005771510322329,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615375
+    },
+    {
+      "name": "1,5-Anhydro-D-glucitol",
+      "mdg": 0.0016779969673788226,
+      "perm_mean": 0.0076923076923076875,
+      "perm_std": 0.015384615384615373
+    },
+    {
+      "name": "'13,14-dihydro-15-keto-tetranor prostaglandin d2'",
+      "mdg": 0.0022193322801084595,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "3-isolongifolol",
+      "mdg": 0.0016011365455018732,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Phenylacetylglutamine",
+      "mdg": 0.0016016192669226401,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "5-methylcytosine",
+      "mdg": 0.001404720597332369,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Methyl 2-[(methylsulfonyl)amino]benzoate",
+      "mdg": 0.002080579752998191,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Isophthalic acid",
+      "mdg": 0.0026071452952469805,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Metformin",
+      "mdg": 0.0015123205838621218,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Gloxazone",
+      "mdg": 0.0014477409783827005,
+      "perm_mean": 0.0038461538461538438,
+      "perm_std": 0.01153846153846153
+    },
+    {
+      "name": "Limonene oxide",
+      "mdg": 6.814935163902548e-05,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "L-gulonolactone",
+      "mdg": 0.0003685025268159123,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Alpha-d-glucose",
+      "mdg": 0.0005388036230978949,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "O-Succinyl-L-homoserine",
+      "mdg": 0.0016293613890762486,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Quinic Acid",
+      "mdg": 0.0004984417586069867,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "1-Kestose",
+      "mdg": 0.00013867304243873286,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Dihydro-4,4-Dimethyl-2,3-furandione",
+      "mdg": 0.00024951048076088237,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "N-acetylornithine",
+      "mdg": 0.0005334526394021773,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Ethyl glucuronide",
+      "mdg": 0.00019753970783883694,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Rhamnose",
+      "mdg": 0.00026693378245997936,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Ureidosuccinic Acid",
+      "mdg": 0.00086406043043526,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "6:3+6o fatty acyl hexoside",
+      "mdg": 0.0007265501468626464,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Nalpha-Acetyl-L-glutamine",
+      "mdg": 0.00022685857820735488,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Nomega-Acetylhistamine",
+      "mdg": 0.00011011455942677758,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Niacinamide",
+      "mdg": 0.0001642811816604094,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "6-hydroxy-2-aminopurine",
+      "mdg": 0.00022218425929690168,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Acetylglycine",
+      "mdg": 0.0007480600280778133,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Aceglutamide",
+      "mdg": 0.0001648725040903323,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "N-(2-morpholinophenyl)benzenesulfonamide",
+      "mdg": 0.0018927150668637271,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Picolinic acid",
+      "mdg": 0.0018420354773542942,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Glutaconic acid",
+      "mdg": 0.0006702190867436537,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "D-alpha-hydroxyglutaric acid",
+      "mdg": 0.00025289270815910943,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Melezitose",
+      "mdg": 0.0006070771901243166,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Glu-Gln",
+      "mdg": 0.0002297572137689085,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "1-methylguanine",
+      "mdg": 0.0007375713313835078,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "6-Hydroxynicotinic Acid",
+      "mdg": 0.00027472310443150494,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "5-l-glutamyl-l-alanine",
+      "mdg": 0.00031981389440055124,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "L-homocarnosine",
+      "mdg": 0.0004155916707270977,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "N'2-(2-thienylcarbonyl)-5-(1-hexynyl)-2-furancarbohydrazide",
+      "mdg": 8.965668617737363e-05,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "'n,n-dimethyl-histidine'",
+      "mdg": 0.0004748381810916597,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Salsolinol",
+      "mdg": 0.0006398896135807425,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Gulonic acid",
+      "mdg": 0.0005290333925875841,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Xanthine",
+      "mdg": 0.00038962199583379915,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "4-Aminosalicylic acid",
+      "mdg": 0.0006687629009160664,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "2-hydroxyhexanoic acid",
+      "mdg": 0.0002997284907180974,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Tricarballylic acid",
+      "mdg": 0.00042978731186902306,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Citramalic acid",
+      "mdg": 0.00010059810045498621,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "Uridine",
+      "mdg": 0.00046713700575527696,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "3-isopropylmalic acid",
+      "mdg": 0.0002024864556207158,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "'4,6-dioxoheptanoic acid'",
+      "mdg": 0.0010444443032085668,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "D-Arabitol",
+      "mdg": 0.0006076636165858726,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    },
+    {
+      "name": "L-alanyl-l-proline",
+      "mdg": 0.0005882144923546575,
+      "perm_mean": 0.0,
+      "perm_std": 0.0
+    }
+  ]
+}

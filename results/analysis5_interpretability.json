@@ -1,0 +1,149 @@
+{
+  "mdg_vs_permutation_correlation": 0.2878774503251941,
+  "mdg_vs_permutation_p": 7.929493468404592e-39,
+  "top20_permutation_importance": [
+    {
+      "rank": 1,
+      "metabolite": "Geranyl acetone",
+      "permutation_mean": 0.09615384615384616,
+      "permutation_std": 0.03545978637420344,
+      "mdg": 0.007980597930278699
+    },
+    {
+      "rank": 2,
+      "metabolite": "'3-(5-cyclopropyl-1,3,4-oxadiazol-2-yl)-2-[(4-methylphenyl)thio]pyridine'",
+      "permutation_mean": 0.0923076923076923,
+      "permutation_std": 0.04615384615384617,
+      "mdg": 0.004258917635147309
+    },
+    {
+      "rank": 3,
+      "metabolite": "Creatine",
+      "permutation_mean": 0.06538461538461536,
+      "permutation_std": 0.030039421830410223,
+      "mdg": 0.0015719007321685042
+    },
+    {
+      "rank": 4,
+      "metabolite": "10-hydroxydecanoic acid",
+      "permutation_mean": 0.06153846153846152,
+      "permutation_std": 0.03076923076923079,
+      "mdg": 0.003239306954281027
+    },
+    {
+      "rank": 5,
+      "metabolite": "Pro gln arg",
+      "permutation_mean": 0.06153846153846151,
+      "permutation_std": 0.025512498387349238,
+      "mdg": 0.0014653153570078521
+    },
+    {
+      "rank": 6,
+      "metabolite": "N-[2-(2,4-dimethyl-1,3-thiazol-5-yl)ethyl]-2,4,5-trimethylbenzenesulfonamide",
+      "permutation_mean": 0.046153846153846136,
+      "permutation_std": 0.03768445758127966,
+      "mdg": 0.0022754144989140094
+    },
+    {
+      "rank": 7,
+      "metabolite": "1-[4-(4-chlorophenyl)piperazin-1-yl]-N-propan-2-ylisoquinoline-7-carboxamide",
+      "permutation_mean": 0.04615384615384612,
+      "permutation_std": 0.02307692307692306,
+      "mdg": 0.00289891846348564
+    },
+    {
+      "rank": 8,
+      "metabolite": "Phe Glu His",
+      "permutation_mean": 0.04230769230769228,
+      "permutation_std": 0.01153846153846153,
+      "mdg": 0.0016718450197428737
+    },
+    {
+      "rank": 9,
+      "metabolite": "Eupatilin",
+      "permutation_mean": 0.04230769230769228,
+      "permutation_std": 0.026923076923076904,
+      "mdg": 0.0014161625937970592
+    },
+    {
+      "rank": 10,
+      "metabolite": "Orthothymotinic acid",
+      "permutation_mean": 0.04230769230769228,
+      "permutation_std": 0.026923076923076904,
+      "mdg": 0.001876713223907164
+    },
+    {
+      "rank": 11,
+      "metabolite": "Altamisic acid",
+      "permutation_mean": 0.04230769230769228,
+      "permutation_std": 0.020712172335132693,
+      "mdg": 0.0014882709905844782
+    },
+    {
+      "rank": 12,
+      "metabolite": "4-methyl-5-thiazoleethanol",
+      "permutation_mean": 0.038461538461538436,
+      "permutation_std": 0.0,
+      "mdg": 0.001759348874689012
+    },
+    {
+      "rank": 13,
+      "metabolite": "LP44",
+      "permutation_mean": 0.038461538461538436,
+      "permutation_std": 0.0,
+      "mdg": 0.002664122780718226
+    },
+    {
+      "rank": 14,
+      "metabolite": "Delta4-dafachronic acid",
+      "permutation_mean": 0.03461538461538459,
+      "permutation_std": 0.020712172335132693,
+      "mdg": 0.004123418087009235
+    },
+    {
+      "rank": 15,
+      "metabolite": "Citrazinic Acid",
+      "permutation_mean": 0.03461538461538459,
+      "permutation_std": 0.01153846153846153,
+      "mdg": 0.0024582894635936233
+    },
+    {
+      "rank": 16,
+      "metabolite": "9-methyluric acid",
+      "permutation_mean": 0.03461538461538459,
+      "permutation_std": 0.01153846153846153,
+      "mdg": 0.001703713684695867
+    },
+    {
+      "rank": 17,
+      "metabolite": "'1,2,3,4-tetramethyl-1,3-cyclopentadiene'",
+      "permutation_mean": 0.03076923076923075,
+      "permutation_std": 0.02307692307692306,
+      "mdg": 0.0025650068814571316
+    },
+    {
+      "rank": 18,
+      "metabolite": "Undecanedioic acid",
+      "permutation_mean": 0.03076923076923075,
+      "permutation_std": 0.015384615384615373,
+      "mdg": 0.0014470908628906455
+    },
+    {
+      "rank": 19,
+      "metabolite": "Tridecanedioic acid",
+      "permutation_mean": 0.026923076923076904,
+      "permutation_std": 0.01762529113444553,
+      "mdg": 0.0014502087179343631
+    },
+    {
+      "rank": 20,
+      "metabolite": "Trp Ala",
+      "permutation_mean": 0.026923076923076904,
+      "permutation_std": 0.01762529113444553,
+      "mdg": 0.001580148170856697
+    }
+  ],
+  "partial_dependence": {},
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.5769230769230769
+}

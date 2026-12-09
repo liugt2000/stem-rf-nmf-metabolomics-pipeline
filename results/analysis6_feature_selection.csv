@@ -1,0 +1,5 @@
+﻿Strategy,Accuracy,Std,N_features,Stability,Macro_F1,AD_sens,CG_sens
+All features (1966),47.4%,13.6%,1966,1.000,0.354,81%,2%
+Univariate ANOVA (top 500),42.9%,13.1%,500,0.628,0.364,66%,12%
+RFE (top 200),49.8%,13.7%,200,0.243,0.457,74%,24%
+LASSO (non-zero coef),49.3%,13.6%,17,0.341,0.525,61%,60%

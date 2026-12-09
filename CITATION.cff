@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite both the manuscript and this archived release."
+title: "A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM-RF-NMF applied to the Alzheimer's disease continuum"
+type: software
+version: "1.3"
+doi: "10.5281/zenodo.23954816"
+date-released: 2026-12-09
+license: MIT
+abstract: >-
+  Code, archived results and verification tables for a three-stage untargeted
+  metabolomics pipeline: STEM-style progressive-pattern discovery across ordinal
+  disease stages, age/education/sex-residualized Random Forest selection with
+  pharmaceutical and xenobiotic filtering, and NMF molecular subtyping. Applied to
+  84 faecal LC-MS profiles across the Alzheimer's disease continuum.
+keywords:
+  - metabolomics
+  - Alzheimer's disease
+  - confounding control
+  - random forest
+  - non-negative matrix factorization
+  - reproducibility
+authors:
+  - family-names: Feng
+    given-names: Yi
+    affiliation: "Department of Geriatric Psychiatry, Shanghai Jing'an District Mental Health Center, Shanghai, China"
+  - family-names: Kong
+    given-names: Li
+    affiliation: "School of Psychology, Shanghai Normal University, Shanghai, China"
+  - family-names: Wu
+    given-names: Rongqin
+    affiliation: "Department of Geriatric Psychiatry, Shanghai Jing'an District Mental Health Center, Shanghai, China"
+  - family-names: Liu
+    given-names: Gentao
+    affiliation: "Shanghai Cellpeutics Biotech Co. Ltd, Shanghai, China"
+    email: liugt@cellpeutics.cn
+  - family-names: Sha
+    given-names: Shuang
+    affiliation: "Shanghai Key Laboratory of Molecular Imaging, Jiading District Central Hospital Affiliated Shanghai University of Medicine and Health Sciences, Shanghai 201318, China"
+    email: shas@sumhs.edu.cn
+    orcid: "https://orcid.org/0000-0002-9372-5654"
+references:
+  - type: article
+    title: "A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM-RF-NMF applied to the Alzheimer's disease continuum"
+    authors:
+      - Feng, Yi
+      - Kong, Li
+      - Wu, Rongqin
+      - Liu, Gentao
+      - Sha, Shuang
+    journal: Briefings in Bioinformatics
+    status: submitted

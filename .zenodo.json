@@ -1,0 +1,32 @@
+{
+  "title": "A confounding-adjusted, contamination-aware pipeline for stage-structured metabolomics: STEM-RF-NMF applied to the Alzheimer's disease continuum",
+  "description": "<p>Code, archived results and verification tables for a three-stage untargeted LC-MS metabolomics pipeline: STEM-style progressive-pattern discovery across ordinal disease stages, an age/education/sex-residualized Random Forest with a pharmaceutical and xenobiotic filter, and NMF molecular subtyping. Applied to 84 faecal profiles across the Alzheimer's disease continuum.</p><p>Release contents: all analysis code; the complete archived output of the run reported in the manuscript, including every figure panel; <code>expected/expected_results.csv</code>, an index of 40 manuscript numbers with the file and JSON path each was read from, checkable with <code>python verify.py</code>; a synthetic 60 x 400 demo dataset with the same schema, so the code runs without restricted inputs.</p><p>The real cohort data are not in this archive. Processed features are deposited at MetaboLights (submission MJ20240416348, public on acceptance) and the clinical table is available from the corresponding author under ethics approval JAMHC-IRB-202201.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.3",
+  "language": "eng",
+  "keywords": [
+    "metabolomics",
+    "Alzheimer's disease",
+    "confounding control",
+    "random forest",
+    "non-negative matrix factorization",
+    "reproducibility",
+    "biomarker discovery"
+  ],
+  "creators": [
+    {"name": "Feng, Yi", "affiliation": "Department of Geriatric Psychiatry, Shanghai Jing'an District Mental Health Center, Shanghai, China"},
+    {"name": "Kong, Li", "affiliation": "School of Psychology, Shanghai Normal University, Shanghai, China"},
+    {"name": "Wu, Rongqin", "affiliation": "Department of Geriatric Psychiatry, Shanghai Jing'an District Mental Health Center, Shanghai, China"},
+    {"name": "Liu, Gentao", "affiliation": "Shanghai Cellpeutics Biotech Co. Ltd, Shanghai, China"},
+    {"name": "Sha, Shuang", "affiliation": "Shanghai Key Laboratory of Molecular Imaging, Jiading District Central Hospital Affiliated Shanghai University of Medicine and Health Sciences, Shanghai 201318, China", "orcid": "0000-0002-9372-5654"}
+  ],
+  "contributors": [
+    {"name": "Sha, Shuang", "type": "ContactPerson", "affiliation": "Shanghai Key Laboratory of Molecular Imaging, Jiading District Central Hospital Affiliated Shanghai University of Medicine and Health Sciences, Shanghai 201318, China", "orcid": "0000-0002-9372-5654"}
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.23954816", "relation": "isVersionOf", "scheme": "doi"}
+  ],
+  "notes": "Version 1.3 corrects the education coding in Equation 1 (the label 'Elementary School' was absent from the dictionary, so eight participants entered the model with a high-school code). The residualized branch moves from 48.8% to 47.4%; the uncorrected branch is unchanged. See REPRODUCIBILITY.md."
+}

@@ -26,7 +26,7 @@ import sys
 import json
 import os
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import (load_expression_matrix, load_clinical_data,
                             filter_by_level, log_transform, age_residualization,
                             combat_adjust, age_binning_standardize,
@@ -35,7 +35,9 @@ from analysis_utils import (load_expression_matrix, load_clinical_data,
 # ========== 配置 ==========
 N_ESTIMATORS = 500
 RANDOM_STATE = 42
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get(
+    'METABO_OUT_DIR',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
@@ -239,7 +241,7 @@ def main():
         'method_names': method_names,
     }
     
-    with open(f'{OUTPUT_DIR}\\analysis2_results.json', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUTPUT_DIR, 'analysis2_results.json'), 'w', encoding='utf-8') as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
     
     # 保存关键对比表
@@ -256,7 +258,7 @@ def main():
         comparison_table.append(row)
     
     comparison_df = pd.DataFrame(comparison_table)
-    comparison_df.to_csv(f'{OUTPUT_DIR}\\analysis2_comparison_table.csv', 
+    comparison_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis2_comparison_table.csv'), 
                          index=False, encoding='utf-8-sig')
     print("\n方法对比表:")
     print(comparison_df.to_string(index=False))

@@ -23,7 +23,7 @@ import sys
 import json
 import os
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import (load_expression_matrix, load_clinical_data,
                             filter_by_level, log_transform, age_residualization,
                             get_sample_groups, GROUP_ORDER, GROUP_STAGE)
@@ -31,7 +31,9 @@ from analysis_utils import (load_expression_matrix, load_clinical_data,
 # ========== 配置 ==========
 N_ESTIMATORS = 500
 RANDOM_STATE = 42
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get(
+    'METABO_OUT_DIR',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
@@ -321,7 +323,7 @@ def main():
         }
     }
     
-    with open(f'{OUTPUT_DIR}\\analysis3_results.json', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUTPUT_DIR, 'analysis3_results.json'), 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False, default=str)
     
     # 关键结论

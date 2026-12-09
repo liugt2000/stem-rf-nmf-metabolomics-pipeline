@@ -14,16 +14,16 @@
     "n_features": 1966
   },
   "LinearRegression": {
-    "fold_acc_mean": 0.4886,
-    "fold_acc_sd": 0.1309,
-    "pooled": 0.4881,
-    "kappa": 0.26,
-    "macro_f1": 0.389,
+    "fold_acc_mean": 0.4744,
+    "fold_acc_sd": 0.1357,
+    "pooled": 0.4738,
+    "kappa": 0.236,
+    "macro_f1": 0.354,
     "per_class": {
-      "CG": 0.06,
-      "SCD": 0.282,
-      "MCI": 0.504,
-      "AD": 0.779
+      "CG": 0.02,
+      "SCD": 0.227,
+      "MCI": 0.487,
+      "AD": 0.807
     },
     "n_features": 1966
   },

@@ -5,6 +5,7 @@
 """
 import sys
 import json
+import os
 import numpy as np
 import pandas as pd
 from sklearn.decomposition import NMF
@@ -14,10 +15,12 @@ from sklearn.preprocessing import StandardScaler
 from scipy.cluster.hierarchy import linkage, cophenet
 from scipy.spatial.distance import pdist
 
-sys.path.insert(0, r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analysis_utils import load_expression_matrix, load_clinical_data, filter_by_level, log_transform, age_residualization, get_sample_groups, GROUP_ORDER
 
-OUTPUT_DIR = r'D:\冯熠的面上项目\SCI 论文攥写\第三篇文章\第三篇文章Final version\非靶向代谢组学分析\Analysis_Results'
+OUTPUT_DIR = os.environ.get(
+    'METABO_OUT_DIR',
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results'))
 RANDOM_STATE = 42
 
 print("=" * 70)
@@ -194,7 +197,7 @@ output = {
     'k_values_tested': k_values,
 }
 
-with open(f'{OUTPUT_DIR}\\analysis8_nmf_clustering.json', 'w', encoding='utf-8') as f:
+with open(os.path.join(OUTPUT_DIR, 'analysis8_nmf_clustering.json'), 'w', encoding='utf-8') as f:
     json.dump(output, f, indent=2, ensure_ascii=False, default=str)
 
 # 保存k值比较表
@@ -210,7 +213,7 @@ for k in k_values:
     k_table.append(row)
 
 k_df = pd.DataFrame(k_table)
-k_df.to_csv(f'{OUTPUT_DIR}\\analysis8_nmf_k_comparison.csv',
+k_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis8_nmf_k_comparison.csv'),
              index=False, encoding='utf-8-sig')
 print("\nNMF k值比较:")
 print(k_df.to_string(index=False))
@@ -227,7 +230,7 @@ for method, res in comparison_results.items():
     clust_table.append(row)
 
 clust_df = pd.DataFrame(clust_table)
-clust_df.to_csv(f'{OUTPUT_DIR}\\analysis8_clustering_comparison.csv',
+clust_df.to_csv(os.path.join(OUTPUT_DIR, 'analysis8_clustering_comparison.csv'),
                 index=False, encoding='utf-8-sig')
 print("\n聚类方法比较:")
 print(clust_df.to_string(index=False))
